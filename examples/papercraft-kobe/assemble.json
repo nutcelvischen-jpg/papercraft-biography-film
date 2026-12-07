@@ -1,0 +1,19 @@
+{
+  "project_root": ".",
+  "video_in": "frames/film.mp4",
+  "audio_in": "out/master_mix.wav",
+  "ass_file": "subtitles.ass",
+  "timeline_file": "timeline.json",
+  "out_mp4": "kobe_bryant_papercraft_story_1080p.mp4",
+  "out_cover": "kobe_bryant_cover_1080p.jpg",
+  "qa_sheet": "out/final_mp4_qa_sheet.png",
+  "cover_beat_id": "b_ch4_act_doc",
+  "qa_shots": [
+    {"sec": 35.30, "label": "01. Ch1 04:00 AM Jump Shot (#8)"},
+    {"beat_id": "b_ch2_act_big", "label": "02. Ch2 2000-02 Three-Peat Dynasty"},
+    {"sec": 107.50, "label": "03. Ch3 2009-10 #24 Dynasty Roar"},
+    {"beat_id": "b_ch4_act_doc", "label": "04. Ch4 2013 Achilles Crouch & Ball"},
+    {"beat_id": "b_ch5_act_out", "label": "05. Ch5 2016 60 Points Mamba Out Mic"},
+    {"beat_id": "b_ch6_finale", "label": "06. Ch6 Dear Basketball & #24/#2"}
+  ]
+}

@@ -1,0 +1,42 @@
+[Script Info]
+Title: Kobe Bryant Papercraft Story (1978-2020)
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Narrator,Microsoft JhengHei,40,&H00E4F2FA,&H000000FF,&H3012100E,&H00000000,-1,0,0,0,100,100,0.8,0,3,10,0,2,90,90,26,1
+Style: ActZH,Microsoft JhengHei,36,&H00E4F2FA,&H000000FF,&H3012100E,&H00000000,0,0,0,0,100,100,0.6,0,3,10,0,2,90,90,24,1
+Style: ChapterPill,Segoe UI,28,&H00E4F2FA,&H000000FF,&H34181512,&H00000000,-1,0,0,0,100,100,2.0,0,3,12,0,7,48,48,36,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.65,0:00:16.63,ChapterPill,,0,0,0,,{\fad(350,350)}1978–2020 · DEAR BASKETBALL
+Dialogue: 1,0:00:16.63,0:00:52.30,ChapterPill,,0,0,0,,{\fad(350,350)}CHAPTER 01 · 04:00 A.M. EMPTY GYM
+Dialogue: 1,0:00:52.30,0:01:26.13,ChapterPill,,0,0,0,,{\fad(350,350)}CHAPTER 02 · 2000–02 PURPLE & GOLD THREE-PEAT
+Dialogue: 1,0:01:26.13,0:01:50.59,ChapterPill,,0,0,0,,{\fad(350,350)}CHAPTER 03 · 2009–10 SOLO REDEMPTION (#24)
+Dialogue: 1,0:01:50.59,0:02:34.87,ChapterPill,,0,0,0,,{\fad(350,350)}CHAPTER 04 · APRIL 2013 TORN ACHILLES FREE THROWS
+Dialogue: 1,0:02:34.87,0:02:59.38,ChapterPill,,0,0,0,,{\fad(350,350)}CHAPTER 05 · 2016 SIXTY POINTS & MAMBA OUT
+Dialogue: 1,0:02:59.38,0:03:51.28,ChapterPill,,0,0,0,,{\fad(350,350)}CHAPTER 06 · PURPLE & GOLD STARLIGHT LEGACY
+Dialogue: 2,0:00:00.65,0:00:16.28,Narrator,,0,0,26,,{\fad(140,140)}你見過凌晨四點的洛杉磯嗎？今天看這個少年如何用一輩子去兌現承諾。
+Dialogue: 2,0:00:16.63,0:00:34.61,Narrator,,0,0,26,,{\fad(140,140)}季後賽連投四記空氣球遭噓後，\N凌晨四點的冰冷空球館，天天只剩他一人投籃。
+Dialogue: 2,0:00:34.86,0:00:43.83,ActZH,,0,0,24,,{\fad(120,120)\fs24\b1\c&H006FD4FF&}[ KOBE BRYANT (AGE 18) ]\N{\fs34\b1\c&H0098E6B8&}Seven ninety-eight... seven ninety-nine... eight hundred. Sunrise\Nisn't even here yet—let's shoot two hundred more.\N{\fs34\b0\c&H00E4F2FA&}「第 798 顆……第 799 顆……第\N800 顆！天都還沒亮，再投兩百顆！」
+Dialogue: 2,0:00:44.18,0:00:51.90,ActZH,,0,0,24,,{\fad(120,120)\fs24\b1\c&H006FD4FF&}[ KOBE BRYANT (AGE 18) ]\N{\fs34\b1\c&H0098E6B8&}If you're afraid to fail, then you're probably going to fail. While\Neverybody is sleeping, the court is mine at four a.m.\N{\fs34\b0\c&H00E4F2FA&}如果你害怕失敗，那你八成就會失敗。\N清晨四點所有人都在睡夢中時，這座球場只屬於我。
+Dialogue: 2,0:00:52.30,0:01:09.36,Narrator,,0,0,26,,{\fad(140,140)}紫金彩帶漫天飛舞，八號小子與禁區霸主締造三連霸，卻渴望親手扛起一切。
+Dialogue: 2,0:01:09.61,0:01:17.26,ActZH,,0,0,24,,{\fad(120,120)\fs24\b1\c&H006FD4FF&}[ TEAMMATE (2001) ]\N{\fs34\b1\c&H0098E6B8&}Hey young fella, nobody on Earth can stop both of us! Three rings\Nstraight—and let the purple confetti rain!\N{\fs34\b0\c&H00E4F2FA&}嘿小子，這世界上沒有人能同時擋下我們兩個！三連霸！讓紫金彩帶下個痛快！
+Dialogue: 2,0:01:17.48,0:01:25.73,ActZH,,0,0,24,,{\fad(120,120)\fs24\b1\c&H006FD4FF&}[ HEAD COACH (2000) ]\N{\fs34\b1\c&H0098E6B8&}Championships aren't won by noise alone. Watch that kid number\Neight—his obsession turns pain into pure poetry.\N{\fs34\b0\c&H00E4F2FA&}總冠軍不只靠天賦與喧囂。看看那個八號男孩——他的執著能把傷痛煉成詩。
+Dialogue: 2,0:01:26.13,0:01:42.49,Narrator,,0,0,26,,{\fad(140,140)}從「少了搭檔就拿不到冠軍」的嘲笑裡剃髮換上\N24 號，2010 年親手奪回兩座王者金盃。
+Dialogue: 2,0:01:42.74,0:01:50.14,ActZH,,0,0,24,,{\fad(120,120)\fs24\b1\c&H006FD4FF&}[ KOBE BRYANT (#24) ]\N{\fs34\b1\c&H0098E6B8&}They said I couldn't win without my old shadow. Number eight gave\Neverything—number twenty-four stays for twenty-four hours a day.\N{\fs34\b0\c&H00E4F2FA&}他們說我單飛就贏不了。8 號付出過全部，現在\N24 號代表一天 24 小時全燃燒的決心。
+Dialogue: 2,0:01:50.59,0:02:06.24,Narrator,,0,0,26,,{\fad(140,140)}2013 年 4 月 12 日，拼進季後賽前夕一聲清脆斷響—\N—跟腱徹底撕裂，全場僵在冰冷聚光燈下。
+Dialogue: 2,0:02:06.52,0:02:12.19,ActZH,,0,0,24,,{\fad(120,120)\fs24\b1\c&H006FD4FF&}[ TEAM TRAINER (2013) ]\N{\fs34\b1\c&H0098E6B8&}Kobe, the Achilles is completely gone—don't put weight on it! Let us\Ncarry you to the locker room right now!\N{\fs34\b0\c&H00E4F2FA&}Kobe，跟腱完全斷了！千萬別踩地，讓我們現在把你抬回更衣室！
+Dialogue: 2,0:02:12.74,0:02:18.06,ActZH,,0,0,24,,{\fad(120,120)\fs24\b1\c&H006FD4FF&}[ KOBE BRYANT (2013) ]\N{\fs34\b1\c&H0098E6B8&}No. I'm shooting these two free throws... and I'm walking off on my\Nown.\N{\fs34\b0\c&H00E4F2FA&}不。我要投完這兩記罰球……然後自己走下球場。
+Dialogue: 2,0:02:18.60,0:02:34.52,Narrator,,0,0,26,,{\fad(140,140)}他強忍淚水在孤燈下連進兩罰，一瘸一拐自己走回通道—\N—這兩罰成了體育史最硬氣的瞬間。
+Dialogue: 2,0:02:34.87,0:02:51.59,Narrator,,0,0,26,,{\fad(140,140)}二十年後的謝幕夜，37 歲的老曼巴燃燒最後火光狂砍\N60 分逆轉勝，笑著向全場說再見。
+Dialogue: 2,0:02:51.87,0:02:58.93,ActZH,,0,0,24,,{\fad(120,120)\fs24\b1\c&H006FD4FF&}[ KOBE BRYANT (2018) ]\N{\fs34\b1\c&H0098E6B8&}Twenty years flew by. Thank you from the bottom of my heart for\Npushing me... What can I say? Mamba out.\N{\fs34\b0\c&H00E4F2FA&}二十年轉瞬即逝，謝謝你們一直逼著我成為更好的自己。\N還能說什麼呢？Mamba Out。
+Dialogue: 2,0:02:59.38,0:03:14.62,Narrator,,0,0,26,,{\fad(140,140)}退休後他捧回奧斯卡、開心當起二號女兒的爸爸教練；\N卻在 2020 年冬霧裡永遠定格 41 歲。
+Dialogue: 2,0:03:14.90,0:03:21.48,ActZH,,0,0,24,,{\fad(120,120)\fs24\b1\c&H006FD4FF&}[ GIGI (#2) ]\N{\fs34\b1\c&H0098E6B8&}Dad, I've got the turnaround fadeaway down! We don't need anybody else\Nto carry the legacy—I've got it!\N{\fs34\b0\c&H00E4F2FA&}爸爸，你的後仰跳投我已經練起來囉！不用靠別人，換我來延續這份傳奇吧！
+Dialogue: 2,0:03:21.78,0:03:32.70,ActZH,,0,0,24,,{\fad(120,120)\fs24\b1\c&H006FD4FF&}[ KOBE BRYANT (2018) ]\N{\fs34\b1\c&H0098E6B8&}Dear Basketball, you gave a six-year-old boy his Laker dream... and\NI'll always love you for it. My heart can take the pounding.\N{\fs34\b0\c&H00E4F2FA&}親愛的籃球，你給了一個六歲男孩他的紫金夢想。\N我永遠愛你，心臟能承受重擊，信念永不退場。
+Dialogue: 2,0:03:33.20,0:03:48.28,Narrator,,0,0,26,,{\fad(140,140)}8 號與 24 號站在紫金星海下。曼巴從不是永不落敗，\N而是每次跌碎後，依然凌晨四點起身高飛。

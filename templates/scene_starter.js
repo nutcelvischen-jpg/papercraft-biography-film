@@ -19,6 +19,9 @@ const BEATS = timeline.beats;
 const PROP_NAMES = [
   // Add cutout filenames without .png
 ];
+const POSE_NAMES = [
+  // Optional action-pose replacement cutout filenames without .png (e.g. pose_hero_crouch)
+];
 const PUPPET_NAMES = Object.keys(rigManifest);
 const PART_KEYS = ['body', 'head', 'arm_l', 'arm_r'];
 
@@ -31,6 +34,10 @@ async function loadImg(src) {
 
 const imgs = Object.fromEntries(
   await Promise.all(PROP_NAMES.map(async (n) => [n, await loadImg(`./assets/cutouts/${n}.png`)]))
+);
+
+const poseImgs = Object.fromEntries(
+  await Promise.all(POSE_NAMES.map(async (n) => [n, await loadImg(`./assets/cutouts/${n}.png`)]))
 );
 
 const puppetImgs = Object.fromEntries(
@@ -113,14 +120,18 @@ function placePuppet(name, { x, z, height = 3.6, yaw = 0, delay = 0, parent = nu
   const [W, Hpx] = rig.canvas;
   const s = height / Hpx;
   const root = new THREE.Group();
+  const baseGroup = new THREE.Group();
+  root.add(baseGroup);
   const mountPart = (key, zOffset, thickness, maxPx) => {
-    const { bbox: [x0, y0, x1, y1], pivot: [px, py] } = rig.parts[key];
+    const partSpec = rig.parts[key];
+    if (!partSpec || partSpec.empty) return new THREE.Group();
+    const { bbox: [x0, y0, x1, y1], pivot: [px, py] } = partSpec;
     const card = imageCard(pImgs[key], { height: (y1 - y0) * s, paper: H.paper, thickness, rim: 0, maxPx });
     const piv = new THREE.Group();
     piv.position.set((px - W / 2) * s, (Hpx - py) * s, zOffset);
     card.position.set(((x0 + x1) / 2 - px) * s, (py - y1) * s, 0);
     piv.add(card);
-    root.add(piv);
+    baseGroup.add(piv);
     return piv;
   };
   const body = mountPart('body', 0.0, 0.044, 1024);
@@ -130,8 +141,32 @@ function placePuppet(name, { x, z, height = 3.6, yaw = 0, delay = 0, parent = nu
   head.traverse((o) => { if (o.isMesh) o.castShadow = false; });
   const handle = popup(null, null, { x, z, yaw, node: root, height, parent, order, level: true });
   if (!parent) register(x, handle, delay);
-  return { name, handle, node: root, parts: { body, head, armL, armR } };
+  return { name, handle, node: root, baseGroup, parts: { body, head, armL, armR }, poses: {}, activePose: 'base', swapTime: -99, baseX: x };
 }
+
+function attachPoses(actor, specs) {
+  for (const { key, img, height, offsetX = 0, offsetY = 0, flipX = false } of specs) {
+    const grp = new THREE.Group();
+    const card = imageCard(img, { height, paper: H.paper, thickness: 0.056, rim: 0, flipX, maxPx: 1024 });
+    grp.add(card);
+    grp.position.set(offsetX, offsetY, 0.01);
+    grp.visible = false;
+    actor.node.add(grp);
+    actor.poses[key] = grp;
+  }
+}
+
+function setPose(actor, poseKey, t = 0) {
+  if (!actor || actor.activePose === poseKey) return;
+  const target = (poseKey === 'base' || !actor.poses[poseKey]) ? 'base' : poseKey;
+  if (actor.baseGroup) actor.baseGroup.visible = (target === 'base');
+  for (const [k, grp] of Object.entries(actor.poses)) {
+    grp.visible = (k === target);
+  }
+  actor.activePose = target;
+  actor.swapTime = t;
+}
+void attachPoses; void setPose; void poseImgs;
 
 // Always set explicit `yaw: 0` on wide front-facing banners, and flip text vertically with g.scale(1, -1)
 const samplePlinth = prismFold([[-1.5, -0.8], [1.5, -0.8], [1.5, 0.8], [-1.5, 0.8]], {
@@ -186,31 +221,101 @@ function sampleEnv(beat, t) {
   return beat.env[i0] * (1 - (f - i0)) + beat.env[i1] * (f - i0);
 }
 
-function animatePuppet(actor, t, dt, mode, env = 0, { phase = 0 } = {}) {
+function animatePuppet(actor, t, dt, mode, env = 0, { phase = 0, faceYaw = 0, leanDir = 0, reactEnv = 0, walkOffset = 0 } = {}) {
   if (!actor || !actor.parts) return;
   const { head, armL, armR } = actor.parts;
   const g = actor.handle.group;
+  const piv = actor.handle.pivot;
   const baseY = g.userData._baseY ?? (g.userData._baseY = g.position.y);
-  let tArmL = -0.05, tArmR = 0.05, tHeadZ = 0, tBodyZ = 0, tBodyY = baseY;
-  if (mode === 'speak' || mode === 'narrate_hero') {
-    const amp = mode === 'speak' ? 1.0 : 0.65;
-    const e = (mode === 'speak' ? Math.max(0.32, Math.pow(THREE.MathUtils.clamp(env, 0, 1), 0.68)) : Math.max(0.18, env)) * amp;
-    tArmL = -(0.16 + e * (0.52 + 0.40 * (0.5 + 0.5 * Math.sin(t * 7.0 + phase))));
-    tArmR = +(0.14 + e * (0.48 + 0.36 * (0.5 + 0.5 * Math.sin(t * 6.0 + phase + 2.0))));
-    tHeadZ = Math.sin(t * 4.8 + phase) * (0.04 + 0.11 * e);
-    tBodyZ = Math.sin(t * 4.0 + phase) * 0.028 * e;
-    tBodyY = baseY + e * Math.abs(Math.sin(t * 6.5 + phase)) * 0.08;
+  let tArmL = -0.05, tArmR = 0.05, tHeadZ = 0, tHeadX = 0;
+  let tBodyZ = 0, tBodyY = baseY, tBodyX = actor.baseX + walkOffset, tYaw = faceYaw, tLeanX = 0;
+  let sX = 1.0, sY = 1.0;
+
+  if (actor.activePose && actor.activePose !== 'base') {
+    // Keep replacement poses organically alive (breathing, victory bounce, crouch tremor, speech sway)
+    const p = actor.activePose;
+    if (p === 'crouch') {
+      const breath = Math.sin(t * 5.0 + phase);
+      tBodyZ = Math.sin(t * 10.5) * 0.016 + Math.sin(t * 2.2) * 0.024;
+      tLeanX = 0.05 + 0.025 * breath;
+      sY = 1.0 + 0.024 * breath;
+      sX = 1.0 - 0.015 * breath;
+    } else if (p === 'celebrate' || p === 'roar') {
+      const pulse = Math.abs(Math.sin(t * 4.4 + phase));
+      tBodyY = baseY + 0.11 * pulse;
+      tBodyZ = Math.sin(t * 3.1 + phase) * 0.065;
+      tYaw = faceYaw + Math.sin(t * 2.1 + phase) * 0.11;
+      sX = 1.03 - pulse * 0.03;
+      sY = 0.98 + pulse * 0.04;
+    } else {
+      const e = Math.max(0.20, Math.pow(THREE.MathUtils.clamp(env, 0, 1), 0.72));
+      tBodyY = baseY + e * 0.065 * Math.abs(Math.sin(t * 4.2 + phase));
+      tBodyZ = Math.sin(t * 2.6 + phase) * (0.035 + 0.03 * e);
+      tYaw = faceYaw + Math.sin(t * 1.9 + phase) * 0.12;
+      tLeanX = 0.03 * e;
+    }
+  } else if (mode === 'limp_walk') {
+    const stepPhase = t * 4.2;
+    const limpHit = Math.max(0, Math.sin(stepPhase));
+    tBodyY = baseY + Math.abs(Math.cos(stepPhase)) * 0.07 - limpHit * 0.04;
+    tBodyZ = -0.10 * limpHit + 0.05 * (1 - limpHit);
+    tYaw = faceYaw + 0.16;
+    tLeanX = 0.08 * limpHit;
+    tArmL = -0.22 - 0.25 * limpHit;
+    tArmR = +0.28 + 0.22 * (1 - limpHit);
+    tHeadZ = +0.08 * limpHit;
+    tHeadX = +0.09;
+  } else if (mode === 'speak' || mode === 'narrate_hero') {
+    const amp = mode === 'speak' ? 1.0 : 0.72;
+    const e = (mode === 'speak' ? Math.max(0.32, Math.pow(THREE.MathUtils.clamp(env, 0, 1), 0.65)) : Math.max(0.22, env)) * amp;
+    const handSwap = 0.5 + 0.5 * Math.sin(t * 1.85 + phase);
+    const lDom = 0.35 + 0.65 * handSwap;
+    const rDom = 0.35 + 0.65 * (1.0 - handSwap);
+    tArmL = -(0.14 + e * lDom * (0.48 + 0.42 * (0.5 + 0.5 * Math.sin(t * 6.8 + phase))));
+    tArmR = +(0.14 + e * rDom * (0.46 + 0.40 * (0.5 + 0.5 * Math.sin(t * 6.1 + phase + 1.9))));
+    tHeadZ = Math.sin(t * 4.5 + phase) * (0.05 + 0.12 * e) + Math.sin(t * 2.1 + phase) * 0.04;
+    tHeadX = -0.03 * e + 0.03 * Math.sin(t * 5.8 + phase);
+    tBodyZ = Math.sin(t * 3.4 + phase) * (0.045 * e + 0.015) + leanDir * 0.06;
+    tYaw = faceYaw + Math.sin(t * 2.2 + phase) * (0.07 + 0.07 * e);
+    tLeanX = 0.05 * e;
+    const bounce = e * Math.abs(Math.sin(t * 6.4 + phase));
+    tBodyY = baseY + bounce * 0.10;
+    sY = 1.0 + bounce * 0.025;
+    sX = 1.0 - bounce * 0.018;
   } else {
-    tArmL = -0.06 + Math.sin(t * 2.0 + phase) * 0.05;
-    tArmR = +(0.06 + Math.sin(t * 2.2 + phase + 1.1) * 0.05);
-    tHeadZ = Math.sin(t * 2.3 + phase) * 0.05;
+    const breath = Math.sin(t * 2.4 + phase);
+    const rBoost = reactEnv > 0.25 ? reactEnv : 0;
+    tArmL = -0.09 + Math.sin(t * 2.1 + phase) * 0.08 - rBoost * 0.12;
+    tArmR = +0.11 + Math.sin(t * 1.85 + phase + 1.4) * 0.07 + rBoost * 0.10;
+    tHeadZ = Math.sin(t * 2.1 + phase) * 0.065 + Math.sin(t * 5.2 + phase) * 0.04 * rBoost;
+    tHeadX = -0.05 * Math.max(0, Math.sin(t * 4.8 + phase)) * rBoost;
+    tBodyZ = Math.sin(t * 1.5 + phase) * 0.032 + leanDir * 0.03;
+    tYaw = faceYaw + Math.sin(t * 1.35 + phase) * 0.075;
+    tBodyY = baseY + Math.max(0, breath) * 0.035;
+    sY = 1.0 + breath * 0.014;
   }
-  const k = 1 - Math.exp(-dt * 14);
-  armL.rotation.z += (tArmL - armL.rotation.z) * k;
-  armR.rotation.z += (tArmR - armR.rotation.z) * k;
-  head.rotation.z += (tHeadZ - head.rotation.z) * k;
-  actor.handle.pivot.rotation.z += (tBodyZ - actor.handle.pivot.rotation.z) * k;
+
+  const swapAge = t - (actor.swapTime ?? -99);
+  if (swapAge >= 0 && swapAge < 0.16) {
+    const pop = Math.sin((swapAge / 0.16) * Math.PI);
+    sX += 0.07 * pop;
+    sY -= 0.06 * pop;
+  }
+
+  const k = 1 - Math.exp(-dt * 15);
+  if (!actor.activePose || actor.activePose === 'base') {
+    armL.rotation.z += (tArmL - armL.rotation.z) * k;
+    armR.rotation.z += (tArmR - armR.rotation.z) * k;
+    head.rotation.z += (tHeadZ - head.rotation.z) * k;
+    head.rotation.x += (tHeadX - head.rotation.x) * k;
+  }
+  piv.rotation.z += (tBodyZ - piv.rotation.z) * k;
+  piv.rotation.y += (tYaw - piv.rotation.y) * k;
+  piv.rotation.x += (tLeanX - piv.rotation.x) * k;
   g.position.y += (tBodyY - g.position.y) * k;
+  g.position.x += (tBodyX - g.position.x) * k;
+  g.scale.x += (sX - g.scale.x) * k;
+  g.scale.y += (sY - g.scale.y) * k;
 }
 
 if (!flags.TEST) {
@@ -245,6 +350,10 @@ if (!flags.TEST) {
     life.reset(H.target);
     for (const a of Object.values(actors)) {
       if (a && a.parts) {
+        setPose(a, 'base', 0);
+        a.swapTime = -99;
+        a.handle.group.position.x = a.baseX;
+        a.handle.group.scale.set(1, 1, 1);
         a.parts.armL.rotation.set(0, 0, 0); a.parts.armR.rotation.set(0, 0, 0);
         a.parts.head.rotation.set(0, 0, 0); a.handle.pivot.rotation.set(0, 0, 0);
       }

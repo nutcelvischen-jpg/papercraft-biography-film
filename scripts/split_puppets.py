@@ -150,6 +150,8 @@ def split_one(im: Image.Image, cfg: dict) -> dict:
     skin_rgb = tuple(int(c) for c in cfg.get("skin_rgb", [228, 188, 154]))
     mono = bool(cfg.get("mono", False))
     draw_side_seams = bool(cfg.get("draw_side_seams", False))
+    lock_l = bool(cfg.get("lock_arm_l", False))
+    lock_r = bool(cfg.get("lock_arm_r", False))
 
     hx, _ = head_p
     head_poly = [
@@ -171,15 +173,17 @@ def split_one(im: Image.Image, cfg: dict) -> dict:
         (W, int(H * 0.82)), (seam_r_x + gap, int(H * 0.82)),
         (seam_r_x + gap, armpit_y + 18), (seam_r_x, armpit_y),
     ]
-    arm_l_m = poly_mask((W, H), arm_l_poly) | circle_mask((W, H), arm_l_p, cap_r)
-    arm_r_m = poly_mask((W, H), arm_r_poly) | circle_mask((W, H), arm_r_p, cap_r)
-    arm_l_im = clean_limb(arr, arm_l_m, arm_l_p, cap_r, mono=mono)
-    arm_r_im = clean_limb(arr, arm_r_m, arm_r_p, cap_r, mono=mono)
+    arm_l_m = np.zeros((H, W), dtype=bool) if lock_l else (poly_mask((W, H), arm_l_poly) | circle_mask((W, H), arm_l_p, cap_r))
+    arm_r_m = np.zeros((H, W), dtype=bool) if lock_r else (poly_mask((W, H), arm_r_poly) | circle_mask((W, H), arm_r_p, cap_r))
+    arm_l_im = Image.new("RGBA", (8, 8), (0, 0, 0, 0)) if lock_l else clean_limb(arr, arm_l_m, arm_l_p, cap_r, mono=mono)
+    arm_r_im = Image.new("RGBA", (8, 8), (0, 0, 0, 0)) if lock_r else clean_limb(arr, arm_r_m, arm_r_p, cap_r, mono=mono)
 
     body_arr = arr.copy()
     body_arr[poly_mask((W, H), [(0, 0), (W, 0), (W, body_head_y), (0, body_head_y)])] = 0
-    body_arr[arm_l_m] = 0
-    body_arr[arm_r_m] = 0
+    if not lock_l:
+        body_arr[arm_l_m] = 0
+    if not lock_r:
+        body_arr[arm_r_m] = 0
     cleaned = np.zeros_like(body_arr)
     keep = keep_largest_component(body_arr[:, :, 3] > 35, min_pixels=180)
     cleaned[keep] = body_arr[keep]
@@ -187,11 +191,14 @@ def split_one(im: Image.Image, cfg: dict) -> dict:
     if draw_side_seams:
         d = ImageDraw.Draw(body_im)
         y_bot = min(H - 60, armpit_y + (145 if H > 500 else 100))
-        d.line([(seam_l_x + 2, armpit_y - 12), (seam_l_x + 1, armpit_y + 10), (seam_l_x + 2, y_bot)], fill=OUTLINE_RGBA, width=3)
-        d.line([(seam_r_x - 2, armpit_y - 12), (seam_r_x - 1, armpit_y + 10), (seam_r_x - 2, y_bot)], fill=OUTLINE_RGBA, width=3)
+        if not lock_l:
+            d.line([(seam_l_x + 2, armpit_y - 12), (seam_l_x + 1, armpit_y + 10), (seam_l_x + 2, y_bot)], fill=OUTLINE_RGBA, width=3)
+        if not lock_r:
+            d.line([(seam_r_x - 2, armpit_y - 12), (seam_r_x - 1, armpit_y + 10), (seam_r_x - 2, y_bot)], fill=OUTLINE_RGBA, width=3)
 
     return {
         "canvas": [W, H],
+        "empty": {"arm_l": lock_l, "arm_r": lock_r},
         "parts": {
             "body": (body_im, [W / 2.0, float(H)]),
             "head": (head_im, list(head_p)),
@@ -265,8 +272,14 @@ def main() -> int:
         meta, loaded = {}, {}
         for pk, (pim, piv) in res["parts"].items():
             out_p = pdir / f"{pk}.png"
-            bbox = crop_and_save(pim, out_p, pad=4)
-            meta[pk] = {"bbox": bbox, "pivot": [round(float(piv[0]), 2), round(float(piv[1]), 2)]}
+            is_empty = bool(res.get("empty", {}).get(pk, False))
+            if is_empty:
+                pim.save(out_p)
+                bbox = [0, 0, pim.width, pim.height]
+                meta[pk] = {"bbox": bbox, "pivot": [round(float(piv[0]), 2), round(float(piv[1]), 2)], "empty": True}
+            else:
+                bbox = crop_and_save(pim, out_p, pad=4)
+                meta[pk] = {"bbox": bbox, "pivot": [round(float(piv[0]), 2), round(float(piv[1]), 2)]}
             loaded[pk] = (Image.open(out_p).convert("RGBA"), bbox, piv)
         manifest[name] = {"canvas": res["canvas"], "parts": meta}
         preview_specs[name] = {"canvas": res["canvas"], **loaded}

@@ -20,6 +20,26 @@ Build cohesive, emotional `1080p` `24 fps` 3D pop-up papercraft biography films 
 
 ![Morris Chang 6-Panel 1080p QA Sample](./samples/sample_02_morris_chang.jpg)
 
+### Sample 3 — Kobe Bryant《Dear Basketball & Mamba Mentality》(1978–2020) · `v1.1.0`
+*Bespoke Timeline:* Maple court baseline rails + tactical basketball playbook dashed arc + Purple & Gold Championship Pennants, powered by our **`v1.1.0` Multi-Pose Replacement (`attachPoses`/`setPose`) & Expressive Acting Engine**.
+
+- **Play Full 720p Preview MP4 (`231s`, `-14 LUFS` audio + ASS subtitles):** [kobe_bryant_papercraft_720p_preview.mp4](./examples/papercraft-kobe/kobe_bryant_papercraft_720p_preview.mp4)
+- **Complete Reproducible Example Folder:** [examples/papercraft-kobe/](./examples/papercraft-kobe/)
+
+![Kobe Bryant 6-Panel 1080p QA Sample](./samples/sample_03_kobe_bryant.jpg)
+
+| Ch1 Parabolic Jump Shot & Swish QA | Ch3–Ch5 Action Poses & Proportions QA |
+| :---: | :---: |
+| ![Kobe Jump Shot Sequence QA](./samples/sample_03_kobe_shot_sequence.jpg) | ![Kobe Multi-Pose Replacement QA](./samples/sample_03_kobe_poses.jpg) |
+
+---
+
+## What's New in `v1.1.0`
+
+- **Multi-Pose Replacement (`attachPoses` / `setPose`)**: Swap between base 4-part articulated puppets and bespoke full-body action poses (jump-shot gather & empty-hand gooseneck release, crouching Achilles ankle-clutch, free-throw follow-through, championship roar, Mamba Out mic wave) with tactile `160ms` paper swap-pop elasticity.
+- **Lively Expressive Puppet Animation (`animatePuppet`)**: Asymmetric alternating dominant arms (`lDom`/`rDom`), 3D `faceYaw` & `leanDir` partner turns, `reactEnv` reactive listener nods, breathing weight-shifts, and `limp_walk` stride pacing—eliminating stiff symmetric waving.
+- **Cross-Prop Rigging (`lock_arm_l` / `lock_arm_r`) & Proportion Guardrails**: Preserves held towels, clipboards, and basketballs intact via `"empty": true` manifest flags plus exact torso/head pixel calibration and visual pocket inspection rules.
+
 ---
 
 ## 7-Stage Pipeline Architecture
@@ -58,11 +78,16 @@ papercraft-biography-film/
 ├── templates/
 │   ├── .env.example              # Environment variable template (no secrets)
 │   ├── index.html                # Bilingual interactive Three.js timeline player HUD
-│   ├── scene_starter.js          # Modular Three.js diorama starter scene
+│   ├── scene_starter.js          # Modular Three.js diorama + Multi-Pose Swap starter scene
 │   └── story_spec.example.json   # Minimal JSON schema template for build_audio.py
+├── examples/
+│   └── papercraft-kobe/          # Full Kobe Bryant (1978–2020) v1.1.0 example + 720p preview MP4
 └── samples/
-    ├── sample_01_steve_jobs.jpg  # 6-panel 1080p QA sample (Steve Jobs)
-    └── sample_02_morris_chang.jpg# 6-panel 1080p QA sample (Morris Chang)
+    ├── sample_01_steve_jobs.jpg         # 6-panel 1080p QA sample (Steve Jobs)
+    ├── sample_02_morris_chang.jpg       # 6-panel 1080p QA sample (Morris Chang)
+    ├── sample_03_kobe_bryant.jpg        # 6-panel 1080p QA sample (Kobe Bryant)
+    ├── sample_03_kobe_shot_sequence.jpg # Ch1 parabolic jump-shot & rim swish QA strip
+    └── sample_03_kobe_poses.jpg         # Ch3-Ch5 Multi-Pose Replacement & ball proportion QA strip
 ```
 
 ---

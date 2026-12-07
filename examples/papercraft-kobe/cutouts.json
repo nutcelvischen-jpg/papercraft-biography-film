@@ -1,0 +1,25 @@
+{
+  "concepts_dir": "./concepts",
+  "out_dir": "./assets/cutouts",
+  "items": [
+    {"source": "01_kobe_evolution_sheet.jpg", "name": "kobe_teen", "box": [38, 78, 322, 704], "thresh": 25.0, "pockets": [[78, 255, 96, 280, 22.0]]},
+    {"source": "01_kobe_evolution_sheet.jpg", "name": "kobe_dynasty", "box": [330, 88, 662, 704], "thresh": 25.0, "pockets": [[118, 270, 136, 295, 22.0]]},
+    {"source": "01_kobe_evolution_sheet.jpg", "name": "kobe_achilles", "box": [708, 88, 1026, 704], "thresh": 25.0},
+    {"source": "01_kobe_evolution_sheet.jpg", "name": "kobe_father", "box": [1028, 88, 1326, 704], "thresh": 25.0, "pockets": [[74, 232, 98, 272, 24.0], [92, 290, 112, 345, 24.0], [98, 215, 116, 285, 28.0]]},
+    {"source": "02_kobe_cast_props.jpg", "name": "kobe_coach", "box": [138, 76, 376, 444], "thresh": 25.0},
+    {"source": "02_kobe_cast_props.jpg", "name": "teammate_big", "box": [454, 24, 672, 444], "thresh": 25.0},
+    {"source": "02_kobe_cast_props.jpg", "name": "trainer_doc", "box": [786, 72, 956, 444], "thresh": 25.0},
+    {"source": "02_kobe_cast_props.jpg", "name": "gigi_daughter", "box": [1086, 108, 1258, 444], "thresh": 25.0, "pockets": [[104, 148, 118, 164, 22.0]]},
+    {"source": "02_kobe_cast_props.jpg", "name": "prop_4am_clock", "box": [48, 516, 290, 676], "thresh": 26.0},
+    {"source": "02_kobe_cast_props.jpg", "name": "prop_hoop", "box": [306, 516, 509, 714], "thresh": 26.0},
+    {"source": "02_kobe_cast_props.jpg", "name": "prop_trophies", "box": [508, 516, 836, 714], "thresh": 26.0},
+    {"source": "02_kobe_cast_props.jpg", "name": "prop_free_throw_ball", "box": [836, 516, 1086, 714], "thresh": 26.0},
+    {"source": "02_kobe_cast_props.jpg", "name": "prop_dear_letter", "box": [1086, 516, 1332, 714], "thresh": 26.0},
+    {"source": "03_kobe_action_poses_a.jpg", "name": "pose_teen_shoot_load", "box": [125, 67, 367, 718], "thresh": 24.0, "pockets": [[115, 78, 155, 161, 24.0], [170, 82, 200, 162, 24.0]]},
+    {"source": "03_kobe_action_poses_a.jpg", "name": "pose_teen_shoot_release", "box": [586, 22, 814, 728], "thresh": 24.0, "pockets": [[155, 38, 172, 92, 24.0]]},
+    {"source": "03_kobe_action_poses_a.jpg", "name": "pose_achilles_crouch", "box": [838, 161, 1300, 712], "thresh": 24.0, "pockets": [[307, 357, 340, 427, 24.0]]},
+    {"source": "04_kobe_action_poses_b.jpg", "name": "pose_achilles_freethrow", "box": [64, 63, 367, 697], "thresh": 24.0},
+    {"source": "04_kobe_action_poses_b.jpg", "name": "pose_dynasty_roar", "box": [465, 98, 819, 697], "thresh": 24.0},
+    {"source": "04_kobe_action_poses_b.jpg", "name": "pose_mamba_mic", "box": [959, 66, 1227, 697], "thresh": 24.0}
+  ]
+}

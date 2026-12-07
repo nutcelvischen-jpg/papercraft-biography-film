@@ -38,3 +38,16 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Curated showcase assets inside examples/papercraft-kobe/
+!examples/papercraft-kobe/concepts/
+!examples/papercraft-kobe/concepts/**
+!examples/papercraft-kobe/assets/
+!examples/papercraft-kobe/assets/cutouts/
+!examples/papercraft-kobe/assets/cutouts/**
+!examples/papercraft-kobe/assets/puppets/
+!examples/papercraft-kobe/assets/puppets/**
+!examples/papercraft-kobe/timeline.json
+!examples/papercraft-kobe/subtitles.ass
+!examples/papercraft-kobe/subtitles.srt
+!examples/papercraft-kobe/kobe_bryant_papercraft_720p_preview.mp4

@@ -44,3 +44,15 @@ Full 1080p WebGL capture renders `~5,000–6,500` frames (~`3–5 min`). Never r
    - Arm/torso clipping seams or floating props.
    - Shadow exposure clipping (`H.mixMood` brightness transitions).
 3. Only after all 6 chapter stills pass cleanly, launch the full `1920x1080` `24 fps` capture.
+
+## 7. Avoiding Wooden "Flapping Penguin" Puppet Motion
+Rotating both `armL` and `armR` symmetrically up and down makes puppets look stiff and mechanical.
+- **Rule:** Use `animatePuppet()`'s asymmetric alternating dominant hand weight (`lDom` / `rDom`), subtle 3D `faceYaw` & `leanDir` toward conversation partners, `reactEnv` reactive nodding on listeners, organic breathing weight-shifts, and `setPose()` replacement cards with a subtle `160ms` paper swap-pop for dramatic full-body beats (crouches, jumps, celebration roars).
+
+## 8. Uncalibrated Action-Pose Heights & Oversized Props
+Passing an arbitrary `height` (e.g., `3.7`) to an action-pose card whose tight canvas already includes raised arms or a bent knee makes the character shrink or giant-inflate on cut! Likewise, large `height = 2.0` sports-ball cutouts look like beach balls beside a `3.65` hero.
+- **Rule:** Compute each pose card's Three.js `height` directly from measured torso/head pixels vs the base A-pose (`pose_Hpx / base_px_per_unit`), keep crouching heights around `70%–75%` of standing height, keep basketball cutouts `~0.9` high, and use `r ≈ 0.23` for 3D animated balls.
+
+## 9. Over-Clearing White Uniforms / Socks in Pocket Cleanup
+Blindly applying large interior `pockets` boxes on jerseys, white compression sleeves, or shoes punches transparent holes through clothing.
+- **Rule:** Visually inspect interior candidate components with numbered debug overlays on dark slate before adding `pockets` entries to `cutouts.json`.
