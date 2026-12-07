@@ -1,0 +1,40 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*secret*
+*credentials*
+
+# Python & caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Large generated assets & media renders
+audio/
+frames/
+out/
+concepts/
+assets/cutouts/
+assets/puppets/
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.raw
+*.hash
+timeline.json
+subtitles.ass
+subtitles.srt
+
+# OS & editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

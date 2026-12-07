@@ -1,0 +1,151 @@
+{
+  "title": "Sample Papercraft Biography Film",
+  "voice_map": {
+    "narrator": ["Zephyr"],
+    "hero_young": ["Puck", "Orus"],
+    "hero_elder": ["Charon", "Orus"],
+    "ally": ["Puck", "Zephyr"],
+    "antagonist": ["Fenrir", "Orus"]
+  },
+  "speaker_labels": {
+    "narrator": "",
+    "hero_young": "Subject (Young)",
+    "hero_elder": "Subject (Later Years)",
+    "ally": "Co-Founder",
+    "antagonist": "Board Chair"
+  },
+  "chapter_badges": {
+    "hook": "1955–2011 · EXAMPLE BIOGRAPHY ARC",
+    "ch1": "CHAPTER 01 · EARLY ROOTS",
+    "ch2": "CHAPTER 02 · FIRST BREAKTHROUGH",
+    "ch3": "CHAPTER 03 · EXILE & REBIRTH",
+    "ch4": "CHAPTER 04 · TURNING POINT",
+    "ch5": "CHAPTER 05 · PEAK ACHIEVEMENT",
+    "ch6": "CHAPTER 06 · LEGACY FINALE"
+  },
+  "lyria_movements": {
+    "act1": {
+      "out_name": "lyria_act1.wav",
+      "prompt": "Warm acoustic guitar with delicate minimalist upright piano, youthful curiosity and quiet wonder, 80 bpm, purely instrumental, no vocals"
+    },
+    "act2": {
+      "start_beat_id": "b_ch3_a",
+      "out_name": "lyria_act2.wav",
+      "prompt": "Emotional lone cello exile theme blooming into rhythmic determined strings and hopeful brass warmth, resilience and rebirth, 94 bpm, purely instrumental, no vocals"
+    },
+    "act3": {
+      "start_beat_id": "b_ch5_a",
+      "out_name": "lyria_act3.wav",
+      "prompt": "Minimalist luminous piano arpeggios swelling into radiant warm cello and serene orchestral strings, pure wonder and peaceful legacy, 72 bpm, purely instrumental, no vocals"
+    }
+  },
+  "hush_beat_id": "b_ch6_act_finale",
+  "sfx_chime_beat_ids": ["b_ch4_a", "b_ch5_a", "b_ch6_finale"],
+  "beats": [
+    {
+      "id": "b_hook",
+      "chapter": "hook",
+      "speaker": "narrator",
+      "lang": "zh",
+      "camX": -60.0,
+      "camZ": 0.9,
+      "camDist": 28.0,
+      "camAzim": -0.05,
+      "pitchDeg": 20.5,
+      "pauseAfter": 0.35,
+      "voice_text": "這是一段從零開始、跨越數十年的紙雕人生故事。我們今天不談冰冷頭銜，只看他如何在低谷與信念之間走出自己的路。",
+      "en_text": "",
+      "zh_text": "從零開始、跨越數十年的紙雕人生——今天不談頭銜，只看他如何在低谷裡走出自己的路。"
+    },
+    {
+      "id": "b_ch1_a",
+      "chapter": "ch1",
+      "speaker": "narrator",
+      "lang": "zh",
+      "camX": -53.0,
+      "camZ": 0.6,
+      "camDist": 24.5,
+      "camAzim": -0.04,
+      "pitchDeg": 20.0,
+      "pauseAfter": 0.25,
+      "voice_text": "年輕時的每一次挫折，看起來都像走錯路，卻默默替幾十年後的關鍵時刻埋下伏筆。",
+      "en_text": "",
+      "zh_text": "年輕時看似走偏的每一步，其實都在替幾十年後的關鍵時刻埋下伏筆。"
+    },
+    {
+      "id": "b_ch1_act",
+      "chapter": "ch1",
+      "speaker": "hero_young",
+      "lang": "en",
+      "camX": -52.0,
+      "camZ": 0.4,
+      "camDist": 21.5,
+      "camAzim": 0.05,
+      "pitchDeg": 19.0,
+      "pauseAfter": 0.40,
+      "voice_text": "Even when nobody understands why you keep learning, trust that the pieces will connect someday.",
+      "en_text": "Even when nobody understands why you keep learning, trust that the pieces will connect someday.",
+      "zh_text": "就算此刻沒人看懂你的堅持，總有一天回頭看，所有的點都會連成線。"
+    },
+    {
+      "id": "b_ch3_a",
+      "chapter": "ch3",
+      "speaker": "narrator",
+      "lang": "zh",
+      "camX": -13.0,
+      "camZ": 0.7,
+      "camDist": 25.0,
+      "camAzim": -0.05,
+      "pitchDeg": 20.5,
+      "pauseAfter": 0.30,
+      "voice_text": "最冷的冬天沒有讓他停下腳步，反而逼出從零重來的勇氣。",
+      "en_text": "",
+      "zh_text": "最冷的冬天沒有讓他退場，反而逼出了從零重來的勇氣。"
+    },
+    {
+      "id": "b_ch5_a",
+      "chapter": "ch5",
+      "speaker": "narrator",
+      "lang": "zh",
+      "camX": 48.5,
+      "camZ": 0.6,
+      "camDist": 24.0,
+      "camAzim": 0.0,
+      "pitchDeg": 19.8,
+      "pauseAfter": 0.30,
+      "voice_text": "幾十年積累在同一刻點亮舞台，所有孤單的堅持終於有了迴響。",
+      "en_text": "",
+      "zh_text": "數十年的累積在同一刻點亮舞台，所有孤單的堅持終於迎來迴響。"
+    },
+    {
+      "id": "b_ch6_act_finale",
+      "chapter": "ch6",
+      "speaker": "hero_elder",
+      "lang": "en",
+      "camX": 81.0,
+      "camZ": 0.2,
+      "camDist": 20.2,
+      "camAzim": 0.01,
+      "pitchDeg": 18.8,
+      "pauseAfter": 0.70,
+      "voice_text": "Never stop learning. Honor your word. And let time build your mountain.",
+      "en_text": "Never stop learning. Honor your word. And let time build your mountain.",
+      "zh_text": "永遠別停止學習、守住誠信，時間會幫你築起自己的山峰。"
+    },
+    {
+      "id": "b_ch6_finale",
+      "chapter": "ch6",
+      "speaker": "narrator",
+      "lang": "zh",
+      "camX": 84.5,
+      "camZ": 0.6,
+      "camDist": 26.8,
+      "camAzim": 0.02,
+      "pitchDeg": 19.5,
+      "pauseAfter": 1.60,
+      "voice_text": "少年與老者並肩站在金色餘暉中。請繼續走下去，你手上的每一個小點，終將連成屬於你的星圖。",
+      "en_text": "",
+      "zh_text": "少年與長者並肩站在餘暉裡。繼續走吧，手上的每一點微光，終將連成星圖。"
+    }
+  ]
+}
